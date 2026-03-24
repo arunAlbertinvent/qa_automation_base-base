@@ -1,0 +1,149 @@
+pipeline {
+    agent {
+        docker {
+            image "mcr.microsoft.com/playwright:v1.58.1-jammy"
+            args "-u root:root"
+            label "main"
+        }
+    }
+
+    environment {
+        BASE_URL = "https://staging.albertinventdev.com/"
+        EMAIL = "appstore@albertinvent.com"
+        OTP_CODE = "123456"
+    }
+
+    options {
+        timestamps()
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                    mkdir -p test-results worksheet-report allure-results
+                    npm ci
+                    npx playwright install chrome
+                '''
+            }
+        }
+
+        stage('Run Tests In Parallel') {
+            steps {
+                script {
+                    catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
+
+                        parallel(
+
+                            "Worksheet Tests" : {
+                                sh '''
+                                    npx playwright test tests/web/Worksheet.spec.js --reporter=line,allure-playwright || true
+                                '''
+                            },
+
+                            "NotebookCreation Tests" : {
+                                sh '''
+                                    npx playwright test tests/web/notebookCreation.spec.js --reporter=line,allure-playwright || true
+                                '''
+                            },
+
+                            "TasksESignature Tests" : {
+                                sh '''
+                                    npx playwright test tests/web/TasksESignature.spec.js --reporter=line,allure-playwright || true
+                                '''
+                            },
+
+                            "reports Tests" : {
+                                sh '''
+                                    npx playwright test tests/web/reports.spec.js --reporter=line,allure-playwright || true
+                                '''
+                            },
+
+                            "ProjectCreation Tests" : {
+                                sh '''
+                                    npx playwright test tests/web/Projectcreation.spec.js --reporter=line,allure-playwright || true
+                                '''
+                            }
+
+                        )
+                    }
+                }
+            }
+        }
+
+        stage('Generate Allure Report') {
+            steps {
+                sh '''
+                    apt update
+                    apt install -y openjdk-17-jre-headless zip
+
+                    mkdir -p consolidated-allure-results
+                    cp -r allure-results*/* consolidated-allure-results/ 2>/dev/null || true
+
+                    npx allure-commandline generate consolidated-allure-results -o allure-report --clean || true
+
+                    zip -r allure-report.zip allure-report || true
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+
+            archiveArtifacts artifacts: 'allure-report.zip', fingerprint: true, allowEmptyArchive: true
+            archiveArtifacts artifacts: 'allure-results/**', fingerprint: true, allowEmptyArchive: true
+
+            script {
+                def summaryJson = readFile 'allure-report/widgets/summary.json'
+                def stats = parseAllureStats(summaryJson)
+
+                emailext(
+                    subject: "UI Automation Report - ${currentBuild.currentResult}",
+                    body: """
+                        <h2>Automation Execution Completed</h2>
+
+                        <table border="1" cellpadding="8" cellspacing="0">
+                            <tr><th>Total</th><td>${stats.total}</td></tr>
+                            <tr><th style="color:green;">Passed</th><td>${stats.passed}</td></tr>
+                            <tr><th style="color:red;">Failed</th><td>${stats.failed}</td></tr>
+                            <tr><th>Broken</th><td>${stats.broken}</td></tr>
+                            <tr><th>Skipped</th><td>${stats.skipped}</td></tr>
+                        </table>
+
+                        <br>
+                        <p><b>Status:</b> ${currentBuild.currentResult}</p>
+                        <p><b>Job:</b> ${env.JOB_NAME}</p>
+                        <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
+
+                        <br>
+                        <p><a href="${env.BUILD_URL}artifact/allure-report.zip">Download Full Allure Report</a></p>
+                        <p><a href="${env.BUILD_URL}">Open Jenkins Build</a></p>
+                    """,
+                    mimeType: 'text/html',
+                    to: "lokesh.reddy@qapitol.com, abhishek.makhija@qapitol.com, manivasagam.shanmugam@qapitol.com, manjeet.yadav@qapitol.com"
+                )
+            }
+        }
+    }
+}
+
+@NonCPS
+def parseAllureStats(String jsonText) {
+    def json = new groovy.json.JsonSlurper().parseText(jsonText)
+
+    return [
+        total  : json.statistic.total as String,
+        passed : json.statistic.passed as String,
+        failed : json.statistic.failed as String,
+        broken : json.statistic.broken as String,
+        skipped: json.statistic.skipped as String
+    ]
+}

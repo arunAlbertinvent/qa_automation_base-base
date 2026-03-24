@@ -1,0 +1,472 @@
+{
+  "projects": {
+    "project1": {
+      "name": "Project_OZNRO",
+      "description": "Aiunt casus minus usitas vis denuncio aureus.",
+      "createdDate": "2026-03-05T06:09:38.313Z"
+    }
+  },
+  "worksheetTestData": {
+    "sheet": {
+      "name": "Main_Sheet"
+    },
+    "columns": {
+      "first": "001",
+      "second": "002",
+      "third": "003"
+    },
+    "parameterGroups": {
+      "pg1": {
+        "name": "PG1"
+      },
+      "pg2": {
+        "name": "PG2"
+      },
+      "pg3": {
+        "name": "PG3"
+      },
+      "pg4": {
+        "name": "PG4"
+      }
+    },
+    "parameters": {
+      "temperature": {
+        "name": "Temperature",
+        "value": "25"
+      },
+      "strain": {
+        "name": "Strain",
+        "value": "30"
+      },
+      "equipment": {
+        "name": "Equipment",
+        "value": "C39592"
+      },
+      "weight": {
+        "name": "Weight",
+        "value": "5000"
+      },
+      "ice": {
+        "name": "ICE",
+        "value": "30"
+      },
+      "rawMaterial": {
+        "name": "Raw Materials",
+        "value": "C39592"
+      }
+    },
+    "tc6495": {
+      "blankRow2Values": [
+        "10",
+        "5",
+        "20",
+        "2",
+        "3"
+      ],
+      "blankRow3Values": [
+        "15",
+        "10",
+        "25",
+        "4",
+        "4"
+      ],
+      "blankRow4Values": [
+        "20",
+        "15",
+        "30",
+        "6",
+        "5"
+      ],
+      "blankRow5Values": [
+        "25",
+        "20",
+        "35",
+        "8",
+        "6"
+      ],
+      "formula": {
+        "sum": "=SUM(E2:E5) + SUM(F2:F5*2) + SUMIF(G2:G5, \">25\", G2:G5) - SUM(H2:H5)/2 + SUM(I2:I5^2)/10"
+      }
+    },
+    "tc534": {
+      "blankRow1Values": [
+        "Item",
+        "Raw Value",
+        "Decimal Places",
+        "Rounded Value"
+      ],
+      "blankRow2Values": [
+        "Item 1",
+        "12.3456",
+        "2"
+      ],
+      "blankRow3Values": [
+        "Item 2",
+        "45.6789",
+        "1"
+      ],
+      "blankRow4Values": [
+        "Item 3",
+        "9.994",
+        "2"
+      ],
+      "blankRow5Values": [
+        "Item 4",
+        "100.5555",
+        "3"
+      ],
+      "blankRow6Values": [
+        "Item 5",
+        "7.4444",
+        "2"
+      ],
+      "blankRow7Values": [
+        "Item 6",
+        "3.5001",
+        "0"
+      ],
+      "formula": {
+        "round": "=ROUND(F2,G2)"
+      }
+    },
+    "tc521": {
+      "blankRow1Values": [
+        "Students",
+        "Maths",
+        "Science",
+        "English"
+      ],
+      "blankRow2Values": [
+        "John",
+        "85",
+        "78",
+        "90"
+      ],
+      "blankRow3Values": [
+        "Anna",
+        "60",
+        "55",
+        "58"
+      ],
+      "blankRow4Values": [
+        "Mark",
+        "92",
+        "85",
+        "95"
+      ],
+      "blankRow5Values": [
+        "Sara",
+        "45",
+        "50",
+        "48"
+      ],
+      "blankRow6Values": [
+        "Tom",
+        "70",
+        "72",
+        "68"
+      ],
+      "formula": {
+        "formula1": "=F2+G2+H2",
+        "formula2": "=I2/3",
+        "formula3": "=IF(J2>=85,\"A\",IF(J2>=70,\"B\",IF(J2>=55,\"C\",IF(J2>=40,\"D\",\"F\"))))"
+      }
+    },
+    "tc9274": {
+      "blankRow1Values": [
+        "Score1",
+        "Score2",
+        "Score3"
+      ],
+      "blankRow2Values": [
+        "80",
+        "65",
+        "50"
+      ],
+      "blankRow3Values": [
+        "60",
+        "85",
+        "70"
+      ],
+      "blankRow4Values": [
+        "40",
+        "55",
+        "65"
+      ],
+      "blankRow5Values": [
+        "90",
+        "45",
+        "55"
+      ],
+      "formula": {
+        "formula1": "=OR(E2>=70,F2>=70,G2>=70)"
+      }
+    },
+    "tc539": {
+      "blankRow1Values": [
+        "Product",
+        "Quantity",
+        "Unit Price"
+      ],
+      "blankRow2Values": [
+        "Pen",
+        "10",
+        "2"
+      ],
+      "blankRow3Values": [
+        "Pencil",
+        "20",
+        "1"
+      ],
+      "blankRow4Values": [
+        "Notebook",
+        "5",
+        "20"
+      ],
+      "blankRow5Values": [
+        "Eraser",
+        "15",
+        "0.5"
+      ],
+      "blankRow6Values": [
+        "Marker",
+        "8",
+        "3"
+      ],
+      "blankRow7Values": [
+        "Ruler",
+        "12",
+        "1.5"
+      ],
+      "formula": {
+        "formula1": "=SUMPRODUCT(F2:F7,G2:G7)"
+      }
+    },
+    "tc6494": {
+      "blankRow2Values": [
+        "John Smith",
+        "34.6",
+        "9876.543"
+      ],
+      "formula": "=CONCATENATE(\"Customer: \", E2, \" | Value: \", TEXT(F2, \"#0.0\"), \" | Total: $\", TEXT(G2, \"#,##0.00\"))"
+    },
+    "tc560": {
+      "blankRow1Values": [
+        "Category",
+        "Amount"
+      ],
+      "blankRow2Values": [
+        "Apple",
+        "10"
+      ],
+      "blankRow3Values": [
+        "Banana",
+        "20"
+      ],
+      "blankRow5Values": [
+        "Orange",
+        "25"
+      ],
+      "blankRow4Values": [
+        "Apple",
+        "15"
+      ],
+      "blankRow6Values": [
+        "Apple",
+        "5"
+      ],
+      "formula": {
+        "formula1": "=SUMIF(E2:E6, \"Apple\", F2:F6)",
+        "formula2": "=SUMIF(E2:E6, \"Orange\", F2:F6)",
+        "formula3": "=SUMIF(E2:E6, \"Grapes\", F2:F6)"
+      }
+    },
+    "tc526": {
+      "blankRow1Values": [
+        "Score1",
+        "Score2",
+        "Score3"
+      ],
+      "blankRow2Values": [
+        "80",
+        "75",
+        "90"
+      ],
+      "blankRow3Values": [
+        "60",
+        "85",
+        "70"
+      ],
+      "blankRow4Values": [
+        "90",
+        "95",
+        "85"
+      ],
+      "blankRow5Values": [
+        "50",
+        "60",
+        "55"
+      ],
+      "formula": {
+        "formula1": "=AND(E2>=70,F2>=70,G2>=70)"
+      }
+    },
+    "tc6493": {
+      "blankRow1Values": [
+        10,
+        0,
+        5
+      ],
+      "blankRow2Values": [
+        20,
+        5,
+        10
+      ],
+      "blankRow3Values": [
+        30,
+        10,
+        20
+      ],
+      "blankRow4Values": [
+        50,
+        20,
+        30
+      ],
+      "blankRow5Values": [
+        70,
+        40,
+        40
+      ],
+      "blankRow6Values": [
+        90,
+        60,
+        50
+      ],
+      "blankRow7Values": [
+        110,
+        80,
+        60
+      ],
+      "blankRow8Values": [
+        150,
+        100,
+        70
+      ],
+      "blankRow9Values": [
+        200,
+        120,
+        80
+      ],
+      "blankRow10Values": [
+        250,
+        140,
+        90
+      ],
+      "blankRow11Values": [
+        300,
+        160,
+        100
+      ],
+      "formula": {
+        "formula1": "=SUMIFS(E1:E9, F1:F9, \">=50\", G1:G9, \"<=100\")",
+        "formula2": "=AVERAGE(IF((E1:E9>=10)*(G1:G9<=50),F1:F9))"
+      }
+    }
+  },
+  "tasks": {
+    "task1": {
+      "name": "quia voco canonicus",
+      "priority": "5",
+      "description": "Desidero subseco cumque templum stella acies. Decerno ante aegrotatio. Officiis amiculum ulterius accendo amet surculus trado.",
+      "assignee": "Gregorio60@yahoo.com",
+      "dueDate": "2026-07-03T10:31:10.972Z"
+    }
+  },
+  "parameterGroups": {
+    "pg1": {
+      "name": "pg_wxd",
+      "description": "Vae statim demoror speculum sub acquiro civitas arcus absorbeo velociter.",
+      "parameters": 6
+    }
+  },
+  "Notebooks": {
+    "name": "Notebook_BNRII",
+    "text": "I Am Testing Text",
+    "link": "www.dot.com",
+    "linkVlaue": "http://www.dot.com",
+    "text1": "this is the text for testing",
+    "headingText": "this text is to test Heading 2",
+    "checklistText": "testing checklist",
+    "textFile": "testdata/uploadTextFile.txt",
+    "imgFile": "testdata/uploadingImg.jpg",
+    "initialText": "this is the text for testing",
+    "NotebookName": "Automation title",
+    "wordFile": "AutomationFileName"
+  },
+  "Inventory": {
+    "inventory1": {
+      "name": "inventory_kifcy",
+      "alias": "occaecati",
+      "description": "Spiculum corrigo somniculosus.",
+      "colorGroup": "varius",
+      "invStringType1": "titulus",
+      "invStringType4": "vix",
+      "invStringType7": "accommodo",
+      "string1": "urbanus",
+      "string2": "coaegrescoerror",
+      "numrule": "8",
+      "options_multi": "defessusdoloremque",
+      "mulSelect": "aestascapitulus",
+      "mulSelectMinMax": "vescoterror",
+      "gsloGroup": "maximesurculus",
+      "advCtfStrLot1": "deficiotexo"
+    }
+  },
+  "InventoryLotTransfer": {
+    "lotData": {
+      "quantityUnit": "kg",
+      "quantityValue": "100",
+      "manufacturerLot": "User Manufacturer",
+      "locationIndex": 0,
+      "storageLocationIndex": 0,
+      "costUnit": "$/kg",
+      "costValue": "100"
+    },
+    "transferData": {
+      "kgTransfer": {
+        "unit": "kg",
+        "quantity": "50",
+        "expectedQuantity": "50"
+      },
+      "lbTransfer": {
+        "unit": "lb",
+        "quantity": "25",
+        "expectedQuantity": "50"
+      },
+      "gTransfer": {
+        "unit": "g",
+        "quantity": "15",
+        "expectedQuantity": "15"
+      },
+      "fullTransfer": {
+        "unit": "kg",
+        "quantity": "100",
+        "expectedQuantity": "100"
+      },
+      "halfTransfer": {
+        "unit": "kg",
+        "quantity": "50",
+        "expectedQuantity": "50"
+      },
+      "excessTransfer": {
+        "unit": "kg",
+        "quantity": "1000",
+        "expectedError": "Inventory transfer value should not be greater than Inventory on hand value"
+      }
+    }
+  },
+  "viewport": {
+    "width": 1820,
+    "height": 980
+  }
+}

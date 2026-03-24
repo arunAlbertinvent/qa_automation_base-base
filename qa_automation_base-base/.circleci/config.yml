@@ -1,0 +1,534 @@
+version: 2.1
+
+orbs:
+  node: circleci/node@5
+
+jobs:
+
+  run-worksheet-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: worksheet-report/worksheet-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run worksheet tests
+          command: npx playwright test tests/web/Worksheet.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for worksheet
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-worksheet
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - worksheet-report/worksheet-report.json
+            - allure-results-worksheet/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-task-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: task-report/task-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run task tests
+          command: npx playwright test tests/web/TasksESignature.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for task
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-task
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - task-report/task-report.json
+            - allure-results-task/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-notebook-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: notebook-report/notebook-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run notebook tests
+          command: npx playwright test tests/web/Notebook.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for notebook
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-notebook
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - notebook-report/notebook-report.json
+            - allure-results-notebook/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-inventory-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: inventory-report/inventory-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run inventory tests
+          command: npx playwright test tests/web/Inventory.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for inventory
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-inventory
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - inventory-report/inventory-report.json
+            - allure-results-inventory/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+
+  run-report-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: Report-report/Report-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run report tests
+          command: npx playwright test tests/web/reports.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for reports
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-reports
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - Report-report/Report-report.json
+            - allure-results-reports/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-project-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: Projectcreation-report/Projectcreation-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run project tests
+          command: npx playwright test tests/web/Projectcreation.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for project
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-Projectcreation
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - Projectcreation-report/Projectcreation-report.json
+            - allure-results-Projectcreation/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-loginlogout-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: loginlogout-report/loginlogout-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run login/logout tests
+          command: npx playwright test tests/web/LoginLogout.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for loginlogout
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-loginlogout
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - loginlogout-report/loginlogout-report.json
+            - allure-results-loginlogout/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+
+  run-notebooksynthesis-tests:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    parameters:
+      BASE_URL:
+        type: string
+    environment:
+      BASE_URL: << parameters.BASE_URL >>
+      OTP_CODE: "123456"
+      EMAIL: "appstore@albertinvent.com"
+      REPORT_FILE: notebooksynthesis-report/notebooksynthesis-report.json
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Install Google Chrome
+          command: |
+            apt update && \
+            apt install -y wget gnupg && \
+            wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - && \
+            sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list' && \
+            apt update && \
+            apt install -y google-chrome-stable
+      - run:
+          name: Install Chrome for Playwright
+          command: npx playwright install chrome
+      - run:
+          name: Run notebooksynthesis tests
+          command: npx playwright test tests/web/NotebookSynthesis.spec.js --workers=1 || true
+      - run:
+          name: Rename allure-results for notebooksynthesis
+          command: |
+            if [ -d "./allure-results" ]; then
+              mv ./allure-results ./allure-results-notebooksynthesis
+            fi
+      - persist_to_workspace:
+          root: ~/qa_automation_base
+          paths:
+            - notebooksynthesis-report/notebooksynthesis-report.json
+            - allure-results-notebooksynthesis/
+      - store_test_results:
+          path: ~/qa_automation_base/test-results
+      - store_artifacts:
+          path: ~/qa_automation_base/test-results
+          destination: playwright-artifacts
+      
+
+  consolidate-all-allure-reports:
+    docker:
+      - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+    working_directory: ~/qa_automation_base
+    steps:
+      - checkout
+      - attach_workspace:
+          at: ~/qa_automation_base
+      - run:
+          name: Install Java for Allure
+          command: |
+            apt update && apt install -y openjdk-17-jre-headless
+      - node/install-packages:
+          pkg-manager: npm
+          override-ci-command: npm ci
+      - run:
+          name: Generate Consolidated Allure Report
+          command: |
+            mkdir -p ./consolidated-allure-results
+            for dir in worksheet task notebook reports Projectcreation inventory loginlogout notebooksynthesis
+            do
+              if [ -d "./allure-results-$dir" ]; then
+                cp -r ./allure-results-$dir/* ./consolidated-allure-results/ 2>/dev/null || true
+              fi
+            done
+            npx allure-commandline generate ./consolidated-allure-results -o ./allure-report-consolidated --clean || true
+      - store_artifacts:
+          path: ~/qa_automation_base/allure-report-consolidated
+          destination: allure-report-consolidated
+
+  # run-lambdatest-update:
+  #   docker:
+  #     - image: mcr.microsoft.com/playwright:v1.58.1-jammy
+  #   working_directory: ~/qa_automation_base
+  #   steps:
+  #     - checkout
+  #     - attach_workspace:
+  #         at: ~/qa_automation_base
+  #     - restore_cache:
+  #         keys:
+  #           - qa_automation_base-npm-v1-{{ checksum "package-lock.json" }}
+  #     - node/install-packages:
+  #         pkg-manager: npm
+  #         override-ci-command: npm ci
+  #     - run:
+  #         name: Run Post-Test Script
+  #         command: node postTest.js
+  #     - store_artifacts:
+  #         path: ~/qa_automation_base/test-results/report.json
+
+workflows:
+  run-tests:
+    jobs:
+      - run-worksheet-tests:
+          name: run-worksheet-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+          
+
+      - run-task-tests:
+          name: run-task-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+          
+
+      - run-notebook-tests:
+          name: run-notebook-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+          
+
+      - run-inventory-tests:
+          name: run-inventory-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+
+
+      - run-report-tests:
+          name: run-report-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+         
+
+      - run-project-tests:
+          name: run-project-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+          
+
+      - run-loginlogout-tests:
+          name: run-loginlogout-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+
+
+      - run-notebooksynthesis-tests:
+          name: run-notebooksynthesis-tests-staging
+          BASE_URL: "https://staging.albertinventdev.com/albert.html"
+          
+          
+
+      - consolidate-all-allure-reports:
+          requires:
+            - run-worksheet-tests-staging
+            - run-task-tests-staging
+            - run-notebook-tests-staging
+            - run-report-tests-staging
+            - run-project-tests-staging
+            - run-inventory-tests-staging
+            - run-loginlogout-tests-staging
+            - run-notebooksynthesis-tests-staging
+
+
+      # - run-lambdatest-update:
+      #     requires:
+      #       - consolidate-all-allure-reports
